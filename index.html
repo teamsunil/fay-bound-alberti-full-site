@@ -418,6 +418,25 @@ header.plain{color:var(--ink)}header.plain .logo img{filter:none}
 @media(max-width:900px){.ct .in{grid-template-columns:minmax(0,1fr)}.ct>svg{display:none}}
 @media(prefers-reduced-motion:reduce){[data-h]{height:auto!important}[data-h] .pin{position:relative}.bT>div{opacity:1;min-height:0;padding:24px 0}.bS{position:relative}.ecap li{grid-area:auto;opacity:1;transform:none}.ecap .sr{position:static;clip-path:none;color:var(--rose)}.odo{display:none}.sL li{opacity:1}.sR{opacity:1;transform:none}.js .quotes li::before{transform:none}}
 </style>
+<script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    const viewSource = key === 'u' && event.ctrlKey &&
+      !event.altKey && !event.shiftKey && !event.metaKey;
+    const devToolsKey = ['i', 'j', 'c'].includes(key) ||
+      (event.altKey && ['KeyI', 'KeyJ', 'KeyC'].includes(event.code));
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey) ||
+      (event.metaKey && event.altKey && !event.ctrlKey && !event.shiftKey);
+
+    if (key === 'f12' || viewSource || (devToolsKey && devToolsShortcut)) {
+      event.preventDefault();
+    }
+  });
+</script>
 </head>
 <body>
 <script>document.documentElement.className='js'</script>
